@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalPulse AI — Website Copy Studio & Live Preview | FUTURE_PE_01</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FAF7F2; color: #1C1917; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Studio Bar -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-[#C2593F] text-white flex items-center justify-center font-extrabold text-lg shadow-sm">L</div>
+        <div>
+          <span class="font-extrabold text-stone-900 tracking-tight">LocalPulse AI</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">FUTURE_PE_01</span>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex bg-stone-200/80 p-1 rounded-xl">
+        <button id="tab-studio" onclick="switchView('studio')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-900 shadow-sm transition">
+          1. Copy Studio
+        </button>
+        <button id="tab-site" onclick="switchView('site')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition">
+          2. Live Website Preview
+        </button>
+      </div>
+
+      <a href="https://github.com/Rangavenkatesh/FUTURE_PE_01" target="_blank" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-stone-800 transition">
+        GitHub Repo ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INTERACTIVE COPY STUDIO -->
+  <main id="view-studio" class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 flex-1">
+    <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-[#C2593F] mb-1">Prompt Engineering Task 1 — Interactive Demo</p>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">Conversion website copy from verified facts.</h1>
+        <p class="text-stone-600 mt-1 text-sm sm:text-base">Pick a local business preset or enter your own, switch tone rules, inspect the prompt, and push the output live.</p>
+      </div>
+      <button onclick="togglePromptModal()" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-semibold hover:bg-stone-800 transition shadow-sm">
+        <span>{ }</span> View Engineered Prompt
+      </button>
+    </div>
+
+    <!-- Preset Selector Pills -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button onclick="loadPreset('salon')" id="preset-salon" class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-900 text-white transition">GlowCraft Salon (Madhapur)</button>
+      <button onclick="loadPreset('cafe')" id="preset-cafe" class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition">Filter Kaapi & Co. (Jubilee Hills)</button>
+      <button onclick="loadPreset('dental')" id="preset-dental" class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition">CareFirst Dental (Banjara Hills)</button>
+      <button onclick="loadPreset('academy')" id="preset-academy" class="preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition">CodeSprint Academy (Kukatpally)</button>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <!-- Left Column: Business Inputs & Tone Controls -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-bold text-stone-900">Verified Business Inputs</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Zero Hallucination Guard</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Business Name</label>
+            <input id="inp-name" type="text" oninput="generateCopy()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#C2593F]" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Location & Landmark</label>
+              <input id="inp-loc" type="text" oninput="generateCopy()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#C2593F]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-600 mb-1">Primary CTA</label>
+              <input id="inp-cta" type="text" oninput="generateCopy()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#C2593F]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Target Audience</label>
+            <input id="inp-aud" type="text" oninput="generateCopy()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#C2593F]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-600 mb-1">Real Differentiators (USPs)</label>
+            <textarea id="inp-usp" rows="2" oninput="generateCopy()" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-[#C2593F]"></textarea>
+          </div>
+        </div>
+
+        <!-- Tone Mode Selector -->
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <h2 class="font-bold text-stone-900 mb-3">Tone Adaptation Mode</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button onclick="setTone('friendly')" id="tone-friendly" class="tone-btn p-3 rounded-xl border-2 border-[#C2593F] bg-[#C2593F]/5 text-left transition">
+              <div class="font-bold text-xs text-stone-900">Friendly & Warm</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Salons, cafes & lifestyle</div>
+            </button>
+            <button onclick="setTone('professional')" id="tone-professional" class="tone-btn p-3 rounded-xl border border-stone-200 hover:border-stone-400 text-left transition">
+              <div class="font-bold text-xs text-stone-900">Professional</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Clinics, coaching & B2B</div>
+            </button>
+            <button onclick="setTone('bold')" id="tone-bold" class="tone-btn p-3 rounded-xl border border-stone-200 hover:border-stone-400 text-left transition">
+              <div class="font-bold text-xs text-stone-900">Crisp & Direct</div>
+              <div class="text-[11px] text-stone-600 mt-0.5">Short action-first copy</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Generated Structured Copy -->
+      <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-sm flex flex-col overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-stone-200 bg-stone-50 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="font-bold text-sm text-stone-800">Generated Website Copy Pack</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyMarkdown()" id="btn-copy" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 text-xs font-semibold text-stone-800 transition">
+              Copy Markdown
+            </button>
+            <button onclick="switchView('site')" class="px-3.5 py-1.5 rounded-lg bg-[#C2593F] hover:bg-[#a94931] text-white text-xs font-semibold transition shadow-sm">
+              Render Live Website →
+            </button>
+          </div>
+        </div>
+
+        <div id="output-container" class="p-6 space-y-6 overflow-y-auto text-sm leading-relaxed">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: LIVE RENDERED WEBSITE PREVIEW -->
+  <section id="view-site" class="hidden flex-1 bg-[#FAF7F2]">
+    <!-- Simulated Client Navbar -->
+    <div class="bg-white/80 border-b border-stone-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div>
+          <div id="site-brand" class="font-extrabold text-lg text-stone-900">GlowCraft Unisex Salon & Studio</div>
+          <div id="site-subbrand" class="text-[11px] uppercase tracking-widest text-stone-500">100 Feet Road, Madhapur</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="switchView('studio')" class="text-xs font-semibold text-stone-600 hover:text-stone-900 underline">← Edit in Studio</button>
+          <button onclick="openBooking()" id="site-nav-cta" class="px-4 py-2 rounded-xl bg-[#C2593F] text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95">Book Your Slot</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+          <span>●</span> <span id="site-badge">4.9★ Rated on Google • Verified Local Business</span>
+        </div>
+        <h1 id="site-h1" class="text-3xl sm:text-5xl font-extrabold text-stone-900 leading-[1.12] tracking-tight"></h1>
+        <p id="site-sub" class="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed"></p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="openBooking()" id="site-hero-cta" class="px-6 py-3.5 rounded-xl bg-[#C2593F] text-white font-bold text-sm shadow-md hover:opacity-95 transition">Book Your Slot →</button>
+          <a href="#site-services" class="px-6 py-3.5 rounded-xl bg-white border border-stone-300 text-stone-800 font-bold text-sm hover:bg-stone-50 transition">Explore Services</a>
+        </div>
+      </div>
+
+      <!-- Trust Card -->
+      <div class="lg:col-span-5 bg-white p-6 rounded-3xl border border-stone-200 shadow-sm space-y-4">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#C2593F]">Why Locals Choose Us</div>
+        <h3 class="text-xl font-extrabold text-stone-900">Our Verified Promises</h3>
+        <div id="site-promises" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <!-- Services Grid -->
+    <div id="site-services" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class="text-2xl font-extrabold text-stone-900 mb-6">Featured Services & Transparent Pricing</h2>
+      <div id="site-service-cards" class="grid md:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Engineered Prompt Modal -->
+  <div id="prompt-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-stone-900 text-stone-100 max-w-2xl w-full rounded-2xl border border-stone-700 shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-stone-800 flex items-center justify-between">
+        <span class="font-bold text-sm">prompts/01-website-copy-generator-prompt.md</span>
+        <button onclick="togglePromptModal()" class="text-stone-400 hover:text-white text-sm font-bold">✕ Close</button>
+      </div>
+      <pre class="p-5 text-xs mono overflow-x-auto leading-relaxed text-emerald-300 max-h-[70vh]"># ROLE & OBJECTIVE
+Act as a senior conversion copywriter specializing in local service businesses.
+
+# CLIENT INPUTS (DYNAMIC VARIABLES)
+- Business Name: {{Business_Name}}
+- Location & Landmarks: {{Location}}
+- Target Audience: {{Target_Audience}}
+- Key Differentiators: {{USPs}}
+- Tone Mode: {{Friendly | Professional | Crisp}}
+
+# STRICT GUARDRAILS
+1. Zero Hallucination: Never invent discounts, awards, or claims not in inputs.
+2. No AI Clichés: Ban "welcome to our website", "one-stop solution", "world-class".
+3. Local Grounding: Anchor copy in real neighborhood landmarks & pricing (₹).</pre>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex justify-between items-center">
+        <h3 id="modal-biz" class="font-extrabold text-lg text-stone-900">Book Your Slot</h3>
+        <button onclick="closeBooking()" class="text-stone-400 hover:text-stone-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-stone-600">Interactive CTA preview generated from your prompt system.</p>
+      <input type="text" placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+      <input type="tel" placeholder="WhatsApp Number (+91)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+      <button onclick="alert('Demo CTA Triggered! In production, this sends an instant WhatsApp booking.'); closeBooking();" class="w-full py-3 rounded-xl bg-[#C2593F] text-white font-bold text-sm">Confirm Request</button>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      salon: {
+        name: "GlowCraft Unisex Salon & Studio",
+        loc: "100 Feet Road, Madhapur, Hyderabad",
+        cta: "Book Your Slot",
+        aud: "Busy Hitech City professionals and college students",
+        usp: "Free 5-min consultation, Hyderabad hard-water safe sulphate-free washes, sealed single-use hygiene kits, zero product pushing",
+        badge: "4.9★ Rated on Google • 1,200+ Madhapur & Hitech City Regulars",
+        services: [
+          { title: "Precision Haircut & Styling", price: "Starts at ₹499", desc: "Face-shape consultation, hard-water clarifying wash, and easy-to-style cut." },
+          { title: "Keratin Frizz-Control Therapy", price: "Starts at ₹3,499", desc: "Formaldehyde-free smoothing built to fight Hyderabad hard-water frizz for 12 weeks." },
+          { title: "De-Tan & Hydra-Glow Facial", price: "Starts at ₹1,499", desc: "Enzymatic exfoliation and hydration serum using 100% sealed single-use sponges." }
+        ]
+      },
+      cafe: {
+        name: "Filter Kaapi & Co.",
+        loc: "Road No. 36, Jubilee Hills, Hyderabad",
+        cta: "Reserve a Table",
+        aud: "Remote workers, startup founders, and weekend brunch lovers",
+        usp: "Single-estate Chikmagalur beans roasted weekly, 200 Mbps fiber Wi-Fi with power plugs at every table, zero rush policy",
+        badge: "4.8★ on Google • Fresh Chikmagalur Roasts Daily",
+        services: [
+          { title: "Traditional Brass Filter Kaapi", price: "₹140", desc: "80:20 Arabica-chicory decoction frothed fresh to order with farm milk." },
+          { title: "Podi Ghee Idli & Crispy Dosa", price: "₹220", desc: "Stone-ground batter served with roasted peanut chutney and house gun-powder." },
+          { title: "All-Day Work Pass & Brew", price: "₹399", desc: "4 hours of quiet seating, 200 Mbps Wi-Fi, and two specialty coffees." }
+        ]
+      },
+      dental: {
+        name: "CareFirst Dental & Implant Clinic",
+        loc: "Road No. 12, Banjara Hills, Hyderabad",
+        cta: "Schedule Check-Up",
+        aud: "Working professionals and families seeking painless dental care",
+        usp: "7-step autoclave sterilization, low-radiation digital X-rays, upfront written cost estimates before treatment starts",
+        badge: "ISO-Certified Sterilization • 15+ Years Clinical Experience",
+        services: [
+          { title: "Digital Dental Check-Up & Scan", price: "₹500", desc: "Intraoral camera walkthrough so you see what the dentist sees before any procedure." },
+          { title: "Painless Laser Root Canal", price: "Starts at ₹4,500", desc: "Single-sitting rotary endodontics with computer-controlled local anesthesia." },
+          { title: "Ultrasonic Scaling & Polishing", price: "₹1,200", desc: "Gentle plaque and stain removal with enamel-safe desensitizing finish." }
+        ]
+      },
+      academy: {
+        name: "CodeSprint Career Academy",
+        loc: "KPHB Phase 1, Kukatpally, Hyderabad",
+        cta: "Book Free Demo Class",
+        aud: "B.Tech students and fresh graduates preparing for software roles",
+        usp: "Small 25-student batches, daily live code reviews by working engineers, 100% hands-on GitHub portfolio projects",
+        badge: "25-Seat Batch Cap • 1-on-1 Mentor Code Reviews",
+        services: [
+          { title: "Full-Stack Web Engineering", price: "₹14,999 (12 Weeks)", desc: "Build and deploy 4 production React & Node.js apps with weekly mock interviews." },
+          { title: "DSA & Placement Bootcamp", price: "₹8,999 (8 Weeks)", desc: "200+ curated coding problems with live whiteboard debugging sessions." },
+          { title: "AI & Prompt Engineering Lab", price: "₹6,499 (6 Weeks)", desc: "LLM workflows, RAG pipelines, and automated AI agent building." }
+        ]
+      }
+    };
+
+    let currentPresetKey = 'salon';
+    let currentTone = 'friendly';
+    let latestMarkdown = '';
+
+    function loadPreset(key) {
+      currentPresetKey = key;
+      const p = PRESETS[key];
+      document.getElementById('inp-name').value = p.name;
+      document.getElementById('inp-loc').value = p.loc;
+      document.getElementById('inp-cta').value = p.cta;
+      document.getElementById('inp-aud').value = p.aud;
+      document.getElementById('inp-usp').value = p.usp;
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = "preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white border border-stone-300 text-stone-700 hover:bg-stone-100 transition";
+      });
+      document.getElementById('preset-' + key).className = "preset-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-stone-900 text-white transition";
+      generateCopy();
+    }
+
+    function setTone(tone) {
+      currentTone = tone;
+      document.querySelectorAll('.tone-btn').forEach(btn => {
+        btn.className = "tone-btn p-3 rounded-xl border border-stone-200 hover:border-stone-400 text-left transition";
+      });
+      document.getElementById('tone-' + tone).className = "tone-btn p-3 rounded-xl border-2 border-[#C2593F] bg-[#C2593F]/5 text-left transition";
+      generateCopy();
+    }
+
+    function generateCopy() {
+      const name = document.getElementById('inp-name').value.trim();
+      const loc = document.getElementById('inp-loc').value.trim();
+      const cta = document.getElementById('inp-cta').value.trim();
+      const aud = document.getElementById('inp-aud').value.trim();
+      const usp = document.getElementById('inp-usp').value.trim();
+      const preset = PRESETS[currentPresetKey];
+
+      let h1 = "", sub = "", ctaBanner = "";
+      if (currentTone === 'friendly') {
+        h1 = `Your Favorite Local Spot at ${loc.split(',')[0]}`;
+        sub = `${aud} love ${name} for ${usp.toLowerCase()}—without any pressure or surprise charges.`;
+        ctaBanner = `Swing by ${loc} today or lock in your visit in 30 seconds.`;
+      } else if (currentTone === 'professional') {
+        h1 = `Trusted, Transparent Service in ${loc.split(',')[0]}`;
+        sub = `Designed for ${aud.toLowerCase()}. ${name} delivers ${usp.toLowerCase()} with clear upfront pricing.`;
+        ctaBanner = `Visit ${name} at ${loc}. Every session begins with clear guidance and written transparency.`;
+      } else {
+        h1 = `${name}: Built for ${loc.split(',')[0]}.`;
+        sub = `${usp}. Clear pricing. Zero fluff.`;
+        ctaBanner = `Spots fill fast at ${loc}. Claim yours now.`;
+      }
+
+      // Render Copy Studio Output
+      const uspList = usp.split(',').map(u => u.trim()).filter(Boolean);
+      document.getElementById('output-container').innerHTML = `
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#C2593F] mb-1">1. Homepage Hero Copy (${currentTone.toUpperCase()} MODE)</div>
+          <div class="text-lg font-extrabold text-stone-900">${h1}</div>
+          <p class="text-stone-600 mt-1">${sub}</p>
+          <div class="mt-3 inline-block px-3 py-1 rounded-lg bg-[#C2593F] text-white text-xs font-bold">Primary CTA: ${cta}</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#C2593F] mb-2">2. Services & Pricing Block</div>
+          <ul class="space-y-2 text-stone-700">
+            ${preset.services.map(s => `<li><strong>${s.title}</strong> (${s.price}) — ${s.desc}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#C2593F] mb-1">3. Conversion CTA & Trust Section</div>
+          <p class="text-stone-700 font-medium">${ctaBanner}</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            ${uspList.map(u => `<span class="text-xs px-2.5 py-1 rounded-md bg-white border border-stone-200 text-stone-700">✓ ${u}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      // Sync Live Website Preview
+      document.getElementById('site-brand').textContent = name;
+      document.getElementById('site-subbrand').textContent = loc;
+      document.getElementById('site-nav-cta').textContent = cta;
+      document.getElementById('site-hero-cta').textContent = cta + " →";
+      document.getElementById('modal-biz').textContent = cta + " — " + name;
+      document.getElementById('site-badge').textContent = preset.badge;
+      document.getElementById('site-h1').textContent = h1;
+      document.getElementById('site-sub').textContent = sub;
+
+      document.getElementById('site-promises').innerHTML = uspList.map(u => `
+        <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-stone-200 flex items-start gap-3">
+          <span class="text-[#C2593F] font-bold">✓</span>
+          <span class="text-sm font-semibold text-stone-800 capitalize">${u}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('site-service-cards').innerHTML = preset.services.map(s => `
+        <div class="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-[#C2593F] mb-1">${s.price}</div>
+            <h3 class="font-extrabold text-lg text-stone-900 mb-2">${s.title}</h3>
+            <p class="text-sm text-stone-600">${s.desc}</p>
+          </div>
+          <button onclick="openBooking()" class="mt-5 w-full py-2.5 rounded-xl border border-stone-300 hover:bg-stone-900 hover:text-white text-xs font-bold transition">${cta}</button>
+        </div>
+      `).join('');
+
+      latestMarkdown = `# ${name} — Website Copy (${currentTone})\n\n## Hero\n- **Headline:** ${h1}\n- **Sub-headline:** ${sub}\n- **Primary CTA:** ${cta}\n\n## Services\n${preset.services.map(s => `- **${s.title}** (${s.price}): ${s.desc}`).join('\n')}\n\n## Conversion CTA\n${ctaBanner}`;
+    }
+
+    function switchView(view) {
+      document.getElementById('view-studio').classList.toggle('hidden', view !== 'studio');
+      document.getElementById('view-site').classList.toggle('hidden', view !== 'site');
+      document.getElementById('tab-studio').className = view === 'studio'
+        ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-900 shadow-sm transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition";
+      document.getElementById('tab-site').className = view === 'site'
+        ? "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-stone-900 shadow-sm transition"
+        : "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-stone-600 hover:text-stone-900 transition";
+      window.scrollTo(0, 0);
+    }
+
+    function copyMarkdown() {
+      navigator.clipboard.writeText(latestMarkdown);
+      const btn = document.getElementById('btn-copy');
+      btn.textContent = "Copied! ✓";
+      setTimeout(() => btn.textContent = "Copy Markdown", 1800);
+    }
+
+    function togglePromptModal() {
+      document.getElementById('prompt-modal').classList.toggle('hidden');
+    }
+
+    function openBooking() {
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBooking() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    loadPreset('salon');
+  </script>
+</body>
+</html>
